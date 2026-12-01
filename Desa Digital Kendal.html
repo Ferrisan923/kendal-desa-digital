@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Desa Digital Kendal</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f8f4;--surf:#fff;--ink:#17211b;--mute:#5d6b62;--line:#d9e1d8;--brand:#1f5c3f;--brand-ink:#fff;--accent:#e2a62b;--river:#2b6e8f;--danger:#b3372c;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101712;--surf:#18221b;--ink:#e8efe9;--mute:#9db0a2;--line:#2b3a30;--brand:#5fb88a;--brand-ink:#0d1a12;--accent:#f0bd4f;--river:#6db3d3;--danger:#ef7b6f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101712;--surf:#18221b;--ink:#e8efe9;--mute:#9db0a2;--line:#2b3a30;--brand:#5fb88a;--brand-ink:#0d1a12;--accent:#f0bd4f;--river:#6db3d3;--danger:#ef7b6f;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.15;margin:0}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+header{background:var(--brand);color:var(--brand-ink)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}
+.logo{font:800 1.25rem "Bricolage Grotesque",sans-serif}
+nav{display:flex;gap:6px}
+nav a{color:inherit;text-decoration:none;padding:7px 14px;border-radius:99px;border:1px solid transparent}
+nav a[aria-current=page]{background:var(--brand-ink);color:var(--brand)}
+nav a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.hero{padding:34px 0 18px}
+.hero h1{font-size:clamp(1.9rem,5vw,3rem);font-weight:800;max-width:18ch}
+.hero p{color:var(--mute);max-width:56ch;margin:10px 0 0}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 8px}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:9px 12px;min-width:0}
+.tools input{flex:1 1 220px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 18px}
+.chip{border:1px solid var(--line);background:var(--surf);color:var(--ink);border-radius:99px;padding:6px 14px;cursor:pointer;font:inherit}
+.chip[aria-pressed=true]{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;padding-bottom:40px}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:14px;overflow:hidden;text-align:left;cursor:pointer;padding:0;font:inherit;color:inherit;display:flex;flex-direction:column}
+.card:hover{border-color:var(--brand)}
+.thumb{height:110px;display:grid;place-items:center;font-size:3rem;background:var(--tint,#e8efe9)}
+.card .body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px}
+.card h3{font-size:1.05rem}
+.meta{color:var(--mute);font-size:.9rem}
+.price{font-weight:600;color:var(--brand)}
+.empty{padding:40px 0;color:var(--mute)}
+dialog{border:1px solid var(--line);border-radius:16px;background:var(--surf);color:var(--ink);max-width:480px;width:calc(100% - 32px);padding:0}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+.dlg .thumb{height:140px}
+.dlg .body{padding:18px;display:flex;flex-direction:column;gap:10px}
+.btn{display:inline-block;text-decoration:none;text-align:center;border:0;border-radius:10px;padding:10px 16px;font:600 1rem "Source Sans 3",sans-serif;cursor:pointer;background:var(--brand);color:var(--brand-ink)}
+.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.del{background:transparent;color:var(--danger);border:1px solid var(--danger);padding:5px 10px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:24px 0}
+.stat{background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:14px}
+.stat b{display:block;font:800 1.9rem "Bricolage Grotesque",sans-serif;color:var(--river)}
+form{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+label{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:.92rem}
+form .full{grid-column:1/-1}
+.scroll{overflow-x:auto;margin:20px 0 40px}
+table{border-collapse:collapse;width:100%;min-width:560px;background:var(--surf)}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);font-size:.95rem}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.note{color:var(--mute);font-size:.9rem}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="logo">Desa Digital Kendal</div>
+  <nav><a href="#katalog" id="n-katalog">Katalog</a><a href="#kelola" id="n-kelola">Kelola produk</a></nav>
+</div></header>
+
+<main class="wrap">
+<section id="v-katalog">
+  <div class="hero">
+    <h1>Produk unggulan dari desa-desa Kendal</h1>
+    <p>Pesan langsung ke pengrajin dan petani desa lewat WhatsApp. Tanpa perantara.</p>
+  </div>
+  <div class="tools">
+    <input id="q" type="search" placeholder="Cari produk, misalnya kopi" aria-label="Cari produk">
+    <select id="fdesa" aria-label="Filter desa"></select>
+  </div>
+  <div class="chips" id="chips"></div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section id="v-kelola" hidden>
+  <div class="hero"><h1>Kelola produk desa</h1>
+    <p>Tambah, ubah, dan hapus produk. Data tersimpan di peramban ini. Versi final perlu database dan login admin.</p></div>
+  <div class="stats" id="stats"></div>
+  <form id="f">
+    <input type="hidden" id="fid">
+    <label>Nama produk<input id="fnama" required maxlength="80"></label>
+    <label>Desa<input id="fd" required maxlength="50" placeholder="Contoh: Sukorejo"></label>
+    <label>Kategori<select id="fk"></select></label>
+    <label>Harga (Rp)<input id="fh" type="number" min="0" required></label>
+    <label>Satuan<input id="fs" maxlength="20" placeholder="250 g / buah"></label>
+    <label>Nomor WhatsApp penjual<input id="fw" inputmode="numeric" placeholder="6281234567890" required></label>
+    <label class="full">Deskripsi<textarea id="fdesk" rows="3" maxlength="400"></textarea></label>
+    <div class="row full"><button class="btn" type="submit" id="fsub">Simpan produk</button><button class="btn alt" type="button" id="fbatal" hidden>Batal ubah</button></div>
+  </form>
+  <div class="scroll"><table><thead><tr><th>Produk</th><th>Desa</th><th>Kategori</th><th>Harga</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>
+  <div class="row" style="margin-bottom:40px">
+    <button class="btn alt" id="exp">Unduh data (JSON)</button>
+    <button class="btn alt" id="reset">Kembalikan data contoh</button>
+  </div>
+</section>
+</main>
+
+<dialog id="dlg"><div class="dlg" id="dbody"></div></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+var CAT={"Kopi & minuman":["☕","#e9dccd"],"Kerajinan":["🏺","#f0d9c8"],"Makanan olahan":["🍘","#f6e8b8"],"Pertanian":["🌾","#d9ebc9"],"Fesyen":["🧵","#d6e4f0"]};
+var SEED=[
+{id:1,nama:"Kopi Robusta Sukorejo",desa:"Sukorejo",kat:"Kopi & minuman",harga:45000,satuan:"250 g",wa:"6281234567890",desk:"Biji kopi robusta dari kebun warga, disangrai sedang. Data contoh: ganti dengan data asli."},
+{id:2,nama:"Kopi Arabika Sukorejo",desa:"Sukorejo",kat:"Kopi & minuman",harga:65000,satuan:"250 g",wa:"6281234567890",desk:"Aroma buah dan keasaman lembut. Data contoh."},
+{id:3,nama:"Vas Tanah Liat",desa:"Langenharjo",kat:"Kerajinan",harga:85000,satuan:"buah",wa:"6281234567891",desk:"Vas gerabah buatan tangan pengrajin desa. Data contoh."},
+{id:4,nama:"Celengan Tanah Liat",desa:"Langenharjo",kat:"Kerajinan",harga:25000,satuan:"buah",wa:"6281234567891",desk:"Celengan gerabah dengan berbagai bentuk. Data contoh."},
+{id:5,nama:"Keripik Singkong",desa:"Desa Contoh",kat:"Makanan olahan",harga:15000,satuan:"200 g",wa:"6281234567892",desk:"Ganti dengan produk dan desa sebenarnya."}];
+var P=[],cat="Semua",editing=null;
+function load(){try{var s=localStorage.getItem("dd_produk");P=s?JSON.parse(s):SEED.slice()}catch(e){P=SEED.slice()}}
+function save(){try{localStorage.setItem("dd_produk",JSON.stringify(P))}catch(e){toast("Penyimpanan peramban tidak tersedia")}}
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function rp(n){return "Rp"+Number(n).toLocaleString("id-ID")}
+function toast(t){var el=$("toast");el.textContent=t;el.classList.add("on");setTimeout(function(){el.classList.remove("on")},2200)}
+function thumb(p){var c=CAT[p.kat]||["🛍️","#e8efe9"];return '<div class="thumb" style="--tint:'+c[1]+'" aria-hidden="true">'+c[0]+'</div>'}
+
+function renderFilters(){
+  var desa=[...new Set(P.map(function(p){return p.desa}))].sort(),cur=$("fdesa").value;
+  $("fdesa").innerHTML='<option value="">Semua desa</option>'+desa.map(function(d){return '<option>'+esc(d)+'</option>'}).join("");
+  $("fdesa").value=desa.indexOf(cur)>-1?cur:"";
+  $("chips").innerHTML=["Semua"].concat(Object.keys(CAT)).map(function(k){return '<button class="chip" aria-pressed="'+(k===cat)+'" data-k="'+esc(k)+'">'+esc(k)+'</button>'}).join("");
+}
+function renderGrid(){
+  var q=$("q").value.trim().toLowerCase(),d=$("fdesa").value;
+  var L=P.filter(function(p){return(cat==="Semua"||p.kat===cat)&&(!d||p.desa===d)&&(!q||(p.nama+" "+p.desa+" "+p.desk).toLowerCase().indexOf(q)>-1)});
+  $("grid").innerHTML=L.length?L.map(function(p){return '<button class="card" data-id="'+p.id+'">'+thumb(p)+'<div class="body"><h3>'+esc(p.nama)+'</h3><span class="meta">Desa '+esc(p.desa)+'</span><span class="price">'+rp(p.harga)+(p.satuan?' / '+esc(p.satuan):'')+'</span></div></button>'}).join(""):'<p class="empty">Belum ada produk yang cocok. Coba kata kunci atau filter lain.</p>';
+}
+function openDetail(id){
+  var p=P.find(function(x){return x.id==id});if(!p)return;
+  var msg=encodeURIComponent("Halo, saya tertarik dengan "+p.nama+" dari Desa "+p.desa+". Apakah masih tersedia?");
+  $("dbody").innerHTML=thumb(p)+'<div class="body"><h2>'+esc(p.nama)+'</h2><span class="meta">Desa '+esc(p.desa)+' · '+esc(p.kat)+'</span><span class="price">'+rp(p.harga)+(p.satuan?' / '+esc(p.satuan):'')+'</span><p style="margin:0">'+esc(p.desk||"Belum ada deskripsi.")+'</p><a class="btn" target="_blank" rel="noopener" href="https://wa.me/'+encodeURIComponent(p.wa)+'?text='+msg+'">Pesan lewat WhatsApp</a><button class="btn alt" id="tutup">Tutup</button></div>';
+  $("dlg").showModal();$("tutup").onclick=function(){$("dlg").close()};
+}
+function renderAdmin(){
+  var desa=new Set(P.map(function(p){return p.desa})),kats=new Set(P.map(function(p){return p.kat}));
+  $("stats").innerHTML=[["Produk",P.length],["Desa",desa.size],["Kategori",kats.size]].map(function(s){return '<div class="stat"><b>'+s[1]+'</b>'+s[0]+'</div>'}).join("");
+  $("tb").innerHTML=P.map(function(p){return '<tr><td>'+esc(p.nama)+'</td><td>'+esc(p.desa)+'</td><td>'+esc(p.kat)+'</td><td>'+rp(p.harga)+'</td><td class="row"><button class="btn alt" style="padding:5px 10px" data-e="'+p.id+'">Ubah</button><button class="btn del" data-d="'+p.id+'">Hapus</button></td></tr>'}).join("");
+}
+function resetForm(){editing=null;$("f").reset();$("fbatal").hidden=true;$("fsub").textContent="Simpan produk"}
+function all(){renderFilters();renderGrid();renderAdmin()}
+
+$("chips").onclick=function(e){var k=e.target.dataset.k;if(k){cat=k;renderFilters();renderGrid()}};
+$("q").oninput=renderGrid;$("fdesa").onchange=renderGrid;
+$("grid").onclick=function(e){var c=e.target.closest(".card");if(c)openDetail(c.dataset.id)};
+$("fk").innerHTML=Object.keys(CAT).map(function(k){return '<option>'+esc(k)+'</option>'}).join("");
+$("f").onsubmit=function(e){
+  e.preventDefault();
+  var wa=$("fw").value.replace(/\D/g,"");
+  if(wa.length<9){toast("Nomor WhatsApp tidak valid. Pakai format 62812...");return}
+  var o={nama:$("fnama").value.trim(),desa:$("fd").value.trim(),kat:$("fk").value,harga:+$("fh").value,satuan:$("fs").value.trim(),wa:wa,desk:$("fdesk").value.trim()};
+  if(editing){var i=P.findIndex(function(p){return p.id==editing});o.id=editing;P[i]=o;toast("Produk diperbarui")}
+  else{o.id=Date.now();P.push(o);toast("Produk ditambahkan")}
+  save();resetForm();all();
+};
+$("fbatal").onclick=resetForm;
+$("tb").onclick=function(e){
+  var ed=e.target.dataset.e,dl=e.target.dataset.d;
+  if(ed){var p=P.find(function(x){return x.id==ed});editing=p.id;$("fnama").value=p.nama;$("fd").value=p.desa;$("fk").value=p.kat;$("fh").value=p.harga;$("fs").value=p.satuan;$("fw").value=p.wa;$("fdesk").value=p.desk;$("fbatal").hidden=false;$("fsub").textContent="Simpan perubahan";$("f").scrollIntoView({behavior:"smooth"})}
+  if(dl&&confirm("Hapus produk ini?")){P=P.filter(function(x){return x.id!=dl});save();all();toast("Produk dihapus")}
+};
+$("exp").onclick=function(){var w=window.open("","_blank");if(w){w.document.write("<pre>"+esc(JSON.stringify(P,null,2))+"</pre>")}else toast("Pop-up diblokir")};
+$("reset").onclick=function(){if(confirm("Kembalikan ke data contoh? Data Anda akan hilang.")){P=SEED.slice();save();resetForm();all()}};
+
+function route(){
+  var k=location.hash==="#kelola"?"kelola":"katalog";
+  $("v-katalog").hidden=k!=="katalog";$("v-kelola").hidden=k!=="kelola";
+  $("n-katalog").removeAttribute("aria-current");$("n-kelola").removeAttribute("aria-current");
+  $("n-"+k).setAttribute("aria-current","page");
+}
+window.addEventListener("hashchange",route);
+load();all();route();
+</script>
+</body>
+</html>
